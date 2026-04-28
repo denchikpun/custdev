@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrustMe — Первый AI Исламский Банк</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F7F4EE;
+  --cream-2: #EFEBE2;
+  --cream-3: #E8E2D6;
+  --white: #FDFCFA;
+  --teal: #0A8C74;
+  --teal-light: #E6F5F1;
+  --teal-mid: #1BAE90;
+  --gold: #C49A3C;
+  --gold-light: #FBF6E8;
+  --ink: #1A1A18;
+  --ink-2: #2E2E2A;
+  --text: #3D3D38;
+  --text-muted: #7A7A6E;
+  --text-dim: #AEAE9E;
+  --border: rgba(10,140,116,0.15);
+  --border-cream: rgba(0,0,0,0.08);
+  --shadow-sm: 0 2px 12px rgba(0,0,0,0.06);
+  --shadow-md: 0 8px 32px rgba(0,0,0,0.09);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--white);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 100;
+  background: rgba(253,252,250,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-cream);
+  padding: 0 48px;
+  height: 68px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700; font-size: 24px;
+  color: var(--ink);
+  display: flex; align-items: center; gap: 10px;
+  letter-spacing: -0.02em;
+}
+.logo-mark {
+  width: 32px; height: 32px;
+  background: var(--teal);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 14px; font-weight: 500;
+  font-family: 'Outfit', sans-serif;
+}
+.nav-links { display: flex; gap: 36px; align-items: center; }
+.nav-links a {
+  font-size: 14px; color: var(--text-muted);
+  text-decoration: none; transition: color 0.2s;
+  font-weight: 400;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-cta {
+  background: var(--ink);
+  color: white;
+  padding: 10px 24px; border-radius: 100px;
+  font-size: 14px; font-weight: 500;
+  text-decoration: none; transition: all 0.2s;
+  font-family: 'Outfit', sans-serif;
+  border: none; cursor: pointer;
+}
+.nav-cta:hover { background: var(--teal); }
+
+/* HERO */
+.hero {
+  padding: 140px 48px 100px;
+  max-width: 1280px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+.hero-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 24px;
+}
+.hero-label-dot { width: 6px; height: 6px; background: var(--teal); border-radius: 50%; }
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(44px, 5.5vw, 72px);
+  font-weight: 700; line-height: 1.05;
+  color: var(--ink); letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+h1 em {
+  font-style: italic; font-weight: 600;
+  color: var(--teal);
+}
+.hero-sub {
+  font-size: 17px; font-weight: 300;
+  color: var(--text-muted); line-height: 1.75;
+  margin-bottom: 40px; max-width: 480px;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--teal); color: white;
+  padding: 15px 36px; border-radius: 100px;
+  font-weight: 500; font-size: 15px;
+  text-decoration: none; border: none; cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  transition: all 0.25s; box-shadow: 0 4px 20px rgba(10,140,116,0.25);
+}
+.btn-primary:hover { background: #0A7A64; box-shadow: 0 8px 28px rgba(10,140,116,0.35); transform: translateY(-1px); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--text-muted); padding: 15px 28px;
+  border-radius: 100px; font-size: 15px;
+  text-decoration: none; transition: all 0.2s;
+  border: 1px solid var(--border-cream);
+  background: transparent; font-family: 'Outfit', sans-serif;
+  cursor: pointer; font-weight: 400;
+}
+.btn-ghost:hover { color: var(--ink); border-color: rgba(0,0,0,0.18); }
+.cta-group { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-stats {
+  display: flex; gap: 40px; margin-top: 56px;
+  padding-top: 40px; border-top: 1px solid var(--border-cream);
+}
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px; font-weight: 700; color: var(--ink);
+}
+.stat-lbl { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+
+/* HERO RIGHT — Visual card */
+.hero-visual {
+  position: relative;
+}
+.card-mockup {
+  background: var(--ink);
+  border-radius: 24px;
+  padding: 32px;
+  color: white;
+  position: relative; overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+.card-mockup::before {
+  content: '';
+  position: absolute; top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(10,140,116,0.3) 0%, transparent 70%);
+}
+.card-chip { width: 40px; height: 30px; background: var(--gold); border-radius: 6px; margin-bottom: 40px; }
+.card-num { font-size: 18px; letter-spacing: 0.15em; color: rgba(255,255,255,0.7); margin-bottom: 24px; }
+.card-name { font-size: 14px; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
+.card-holder { font-size: 16px; font-weight: 500; }
+.card-brand { position: absolute; top: 28px; right: 28px; }
+.card-brand span {
+  display: inline-block; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--gold); opacity: 0.9;
+}
+.card-brand span:last-child { margin-left: -10px; background: var(--teal); }
+.halal-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(10,140,116,0.15);
+  border: 1px solid rgba(10,140,116,0.3);
+  color: var(--teal-mid); font-size: 12px; font-weight: 500;
+  padding: 6px 14px; border-radius: 100px; margin-bottom: 20px;
+}
+.floating-stat {
+  position: absolute;
+  background: var(--white);
+  border: 1px solid var(--border-cream);
+  border-radius: 16px;
+  padding: 16px 20px;
+  box-shadow: var(--shadow-md);
+}
+.floating-stat.right {
+  bottom: -20px; right: -24px; min-width: 160px;
+}
+.floating-stat.left {
+  top: 50px; left: -28px; min-width: 150px;
+}
+.fs-label { font-size: 11px; color: var(--text-dim); margin-bottom: 4px; }
+.fs-val { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; color: var(--ink); }
+.fs-sub { font-size: 11px; color: var(--teal); margin-top: 2px; }
+
+/* STRIP */
+.strip {
+  background: var(--cream);
+  border-top: 1px solid var(--border-cream);
+  border-bottom: 1px solid var(--border-cream);
+  padding: 20px 48px;
+  display: flex; align-items: center; gap: 48px; overflow: hidden;
+}
+.strip-label { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); white-space: nowrap; }
+.partners-row { display: flex; gap: 32px; align-items: center; flex-wrap: wrap; }
+.partner { font-size: 14px; font-weight: 500; color: var(--text-muted); }
+
+/* SECTIONS */
+.container { max-width: 1280px; margin: 0 auto; padding: 100px 48px; }
+.section-label {
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 14px;
+}
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(34px, 4vw, 56px);
+  font-weight: 700; line-height: 1.1;
+  color: var(--ink); letter-spacing: -0.02em;
+  margin-bottom: 18px;
+}
+.section-sub {
+  font-size: 17px; font-weight: 300;
+  color: var(--text-muted); max-width: 520px; line-height: 1.75;
+  margin-bottom: 60px;
+}
+
+/* PROBLEM */
+.problem-section { background: var(--cream); }
+.problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.problem-card {
+  background: var(--white);
+  border: 1px solid var(--border-cream);
+  border-radius: 20px; padding: 36px 32px;
+  transition: all 0.3s;
+}
+.problem-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.prob-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px; font-weight: 700;
+  color: var(--cream-3); line-height: 1; margin-bottom: 20px;
+}
+.prob-title { font-size: 17px; font-weight: 500; color: var(--ink); margin-bottom: 12px; }
+.prob-text { font-size: 14px; color: var(--text-muted); line-height: 1.75; }
+
+/* PRODUCTS */
+.products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.product-card {
+  background: var(--white);
+  border: 1px solid var(--border-cream);
+  border-radius: 20px; padding: 32px 28px;
+  transition: all 0.3s;
+}
+.product-card:hover { box-shadow: var(--shadow-md); border-color: rgba(10,140,116,0.2); transform: translateY(-3px); }
+.product-card.featured {
+  grid-column: span 2;
+  background: var(--teal);
+  border-color: var(--teal); color: white;
+}
+.product-card.featured .product-name { color: white; }
+.product-card.featured .product-desc { color: rgba(255,255,255,0.75); }
+.product-card.featured .tag { background: rgba(255,255,255,0.15); color: white; border-color: rgba(255,255,255,0.2); }
+.product-icon {
+  width: 44px; height: 44px;
+  background: var(--teal-light);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px; font-size: 18px;
+}
+.product-card.featured .product-icon { background: rgba(255,255,255,0.15); }
+.product-name { font-size: 16px; font-weight: 500; color: var(--ink); margin-bottom: 10px; }
+.product-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+.product-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+.tag {
+  font-size: 11px; font-weight: 500;
+  padding: 4px 10px; border-radius: 100px;
+  border: 1px solid var(--border-cream);
+  color: var(--teal); background: var(--teal-light);
+}
+
+/* TRUST */
+.trust-section { background: var(--cream); }
+.trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 40px; }
+.trust-card {
+  background: var(--white); border: 1px solid var(--border-cream);
+  border-radius: 16px; padding: 28px 20px; text-align: center;
+}
+.trust-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px; font-weight: 700; color: var(--teal);
+  display: block; margin-bottom: 6px;
+}
+.trust-lbl { font-size: 12px; color: var(--text-muted); }
+.partners-strip {
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  background: var(--white); border: 1px solid var(--border-cream);
+  border-radius: 16px; padding: 24px 32px;
+}
+.partners-strip-lbl { font-size: 11px; color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
+.p-badge {
+  font-size: 13px; font-weight: 500; color: var(--text-muted);
+  padding: 6px 16px; border: 1px solid var(--border-cream);
+  border-radius: 100px; white-space: nowrap;
+  transition: all 0.2s;
+}
+.p-badge:hover { color: var(--ink); border-color: rgba(0,0,0,0.18); }
+
+/* FORM SECTION */
+.form-section { background: var(--white); }
+.form-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; align-items: start; }
+.form-pitch h2 { margin-bottom: 16px; }
+.form-pitch p { font-size: 16px; color: var(--text-muted); line-height: 1.75; margin-bottom: 28px; }
+.benefits { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.benefits li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text-muted); }
+.check-icon {
+  width: 20px; height: 20px; flex-shrink: 0;
+  background: var(--teal-light); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--teal); font-size: 11px; font-weight: 500;
+}
+
+/* SURVEY */
+.survey-box {
+  background: var(--cream);
+  border: 1px solid var(--border-cream);
+  border-radius: 24px; padding: 44px;
+}
+.form-step { display: none; }
+.form-step.active { display: block; }
+.step-lbl { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 20px; font-weight: 500; }
+.form-q { font-size: 19px; font-weight: 500; color: var(--ink); margin-bottom: 22px; line-height: 1.4; }
+.options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+.option {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 18px;
+  background: var(--white); border: 1px solid var(--border-cream);
+  border-radius: 12px; cursor: pointer;
+  transition: all 0.2s; font-size: 14px; color: var(--text);
+  user-select: none;
+}
+.option:hover { border-color: rgba(10,140,116,0.3); background: var(--teal-light); }
+.option.selected { border-color: var(--teal); background: var(--teal-light); color: var(--ink); }
+.option input { display: none; }
+.opt-dot {
+  width: 18px; height: 18px; flex-shrink: 0;
+  border: 1.5px solid var(--border-cream);
+  border-radius: 50%;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.option.selected .opt-dot { border-color: var(--teal); background: var(--teal); }
+.option.selected .opt-dot::after { content: ''; width: 6px; height: 6px; background: white; border-radius: 50%; display: block; }
+.opt-sq { border-radius: 5px !important; }
+.option.selected .opt-sq::after { content: '✓'; font-size: 10px; color: white; width: auto; height: auto; background: none; border-radius: 0; }
+
+.form-inp {
+  width: 100%; background: var(--white);
+  border: 1px solid var(--border-cream); border-radius: 12px;
+  padding: 14px 18px; color: var(--ink);
+  font-family: 'Outfit', sans-serif; font-size: 14px;
+  outline: none; transition: border-color 0.2s; margin-bottom: 12px;
+}
+.form-inp:focus { border-color: rgba(10,140,116,0.4); }
+.form-inp::placeholder { color: var(--text-dim); }
+textarea.form-inp { resize: vertical; min-height: 90px; }
+
+.form-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+.form-prog { display: flex; gap: 6px; }
+.prog-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--cream-3); transition: all 0.3s;
+}
+.prog-dot.active { background: var(--teal); width: 20px; border-radius: 3px; }
+.prog-dot.done { background: var(--teal); opacity: 0.4; }
+.step-counter { font-size: 12px; color: var(--text-dim); }
+
+.btn-next {
+  background: var(--ink); color: white;
+  padding: 13px 28px; border-radius: 100px;
+  font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 14px;
+  cursor: pointer; border: none; transition: all 0.2s;
+}
+.btn-next:hover { background: var(--teal); }
+.btn-back {
+  background: transparent; border: 1px solid var(--border-cream);
+  color: var(--text-muted); padding: 13px 20px; border-radius: 100px;
+  font-family: 'Outfit', sans-serif; font-size: 14px;
+  cursor: pointer; transition: all 0.2s;
+}
+.btn-back:hover { color: var(--ink); border-color: rgba(0,0,0,0.2); }
+
+.thanks-screen { display: none; text-align: center; padding: 48px 20px; }
+.thanks-icon {
+  width: 72px; height: 72px;
+  background: var(--teal-light); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; margin: 0 auto 24px;
+  color: var(--teal);
+}
+.thanks-screen h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; color: var(--ink); margin-bottom: 8px;
+}
+.thanks-screen .arabic { font-size: 20px; color: var(--teal); margin-bottom: 14px; }
+.thanks-screen p { font-size: 15px; color: var(--text-muted); max-width: 380px; margin: 0 auto; line-height: 1.7; }
+
+/* FOOTER */
+footer {
+  background: var(--ink);
+  padding: 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 20px;
+}
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700; font-size: 22px; color: white;
+}
+.footer-links { display: flex; gap: 28px; }
+.footer-links a { font-size: 13px; color: rgba(255,255,255,0.45); text-decoration: none; }
+.footer-links a:hover { color: rgba(255,255,255,0.75); }
+.footer-right { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+/* FLOATING */
+.float-bar {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+  z-index: 200;
+  background: var(--ink);
+  border-radius: 100px; padding: 12px 16px 12px 24px;
+  display: flex; align-items: center; gap: 16px;
+  opacity: 0; transition: opacity 0.4s; pointer-events: none;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  white-space: nowrap;
+}
+.float-bar.visible { opacity: 1; pointer-events: all; }
+.float-bar span { font-size: 14px; color: rgba(255,255,255,0.65); }
+.float-btn {
+  background: var(--teal); color: white;
+  padding: 9px 22px; border-radius: 100px;
+  font-size: 13px; font-weight: 500;
+  text-decoration: none; transition: background 0.2s;
+}
+.float-btn:hover { background: var(--teal-mid); }
+
+/* Reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s, transform 0.65s; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.d1 { transition-delay: 0.1s; }
+.d2 { transition-delay: 0.2s; }
+.d3 { transition-delay: 0.3s; }
+.d4 { transition-delay: 0.4s; }
+
+@media (max-width: 960px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; gap: 48px; padding: 110px 20px 64px; }
+  .hero-visual { display: none; }
+  .hero-stats { gap: 28px; flex-wrap: wrap; }
+  .container { padding: 72px 20px; }
+  .problem-grid, .products-grid, .trust-grid { grid-template-columns: 1fr; }
+  .product-card.featured { grid-column: span 1; }
+  .form-layout { grid-template-columns: 1fr; gap: 40px; }
+  .survey-box { padding: 28px 20px; }
+  .strip { padding: 16px 20px; gap: 24px; }
+  footer { padding: 32px 20px; flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <div class="logo-mark">T</div>
+    TrustMe
+  </div>
+  <div class="nav-links">
+    <a href="#problem">Проблема</a>
+    <a href="#products">Продукты</a>
+    <a href="#trust">О нас</a>
+    <a href="#survey">Анкета</a>
+  </div>
+  <a href="#survey" class="nav-cta">Ранний доступ</a>
+</nav>
+
+<!-- HERO -->
+<div style="max-width:1280px;margin:0 auto;">
+  <div class="hero">
+    <div>
+      <div class="hero-label reveal"><div class="hero-label-dot"></div>AI Islamic NeoBank · 2026</div>
+      <h1 class="reveal">Банк, который<br><em>уважает</em><br>ваши ценности</h1>
+      <p class="hero-sub reveal">Храните, инвестируйте и переводите деньги в любую точку мира. 100% халяль, без процентов, без ограничений.</p>
+      <div class="cta-group reveal">
+        <a href="#survey" class="btn-primary">Хочу быть первым →</a>
+        <a href="#products" class="btn-ghost">Узнать о продуктах</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div><div class="stat-num">1.5M</div><div class="stat-lbl">пользователей платформы</div></div>
+        <div><div class="stat-num">$4T</div><div class="stat-lbl">рынок исламских финансов</div></div>
+        <div><div class="stat-num">125+</div><div class="stat-lbl">стран для переводов</div></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="card-mockup">
+        <div class="card-brand"><span></span><span></span></div>
+        <div class="card-chip"></div>
+        <div class="halal-badge">☽ Шариат-сертифицировано</div>
+        <div class="card-num">•••• •••• •••• 4281</div>
+        <div class="card-name">Держатель карты</div>
+        <div class="card-holder">AHMAD AL-RASHID</div>
+      </div>
+      <div class="floating-stat left reveal d2">
+        <div class="fs-label">Инвестиции (ETF)</div>
+        <div class="fs-val">+12.4%</div>
+        <div class="fs-sub">↑ Халяльный портфель</div>
+      </div>
+      <div class="floating-stat right reveal d3">
+        <div class="fs-label">Перевод</div>
+        <div class="fs-val">$1,240</div>
+        <div class="fs-sub">→ ОАЭ · Мгновенно</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-label">При поддержке</div>
+  <div class="partners-row">
+    <div class="partner">Draper Associates</div>
+    <div class="partner">EBRD</div>
+    <div class="partner">Google for Startups</div>
+    <div class="partner">AIFC</div>
+    <div class="partner">Astana Hub</div>
+    <div class="partner">StartX</div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section id="problem" class="problem-section">
+  <div class="container">
+    <div class="section-label reveal">Проблема</div>
+    <h2 class="reveal">1.4 миллиарда мусульман<br>без настоящей альтернативы</h2>
+    <p class="section-sub reveal">Обычные банки работают на рибе. Исламских банков почти нет онлайн. Мусульмане вынуждены выбирать между верой и удобством.</p>
+    <div class="problem-grid">
+      <div class="problem-card reveal d1">
+        <div class="prob-num">01</div>
+        <div class="prob-title">Риба — это харам</div>
+        <div class="prob-text">Обычные банки построены на процентах — прямо запрещённых в исламе. Стандартные вклады, кредиты и карты недоступны практикующим мусульманам.</div>
+      </div>
+      <div class="problem-card reveal d2">
+        <div class="prob-num">02</div>
+        <div class="prob-title">Нет реальных альтернатив</div>
+        <div class="prob-text">Настоящего халяльного цифрового банка практически не существует. Исламские банки — оффлайн, медленные и недоступны в диаспоре.</div>
+      </div>
+      <div class="problem-card reveal d3">
+        <div class="prob-num">03</div>
+        <div class="prob-title">Вынужденный компромисс</div>
+        <div class="prob-text">70% практикующих мусульман пользуются обычными банками не по выбору, а по необходимости. Они ждут лучшего решения.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="container">
+    <div class="section-label reveal">Продукты</div>
+    <h2 class="reveal">Одно приложение.<br>Всё халяль.</h2>
+    <p class="section-sub reveal">Каждый продукт сертифицирован по шариату — от счёта до инвестиций.</p>
+    <div class="products-grid">
+      <div class="product-card featured reveal d1">
+        <div class="product-icon">🏦</div>
+        <div class="product-name">Мультивалютный счёт</div>
+        <div class="product-desc">Откройте за 60 секунд. 30+ валют, глобальный IBAN, мгновенный KYC. Нулевой процент — шариат-сертифицировано. Для физических и юридических лиц.</div>
+        <div class="product-tags">
+          <span class="tag">30+ валют</span><span class="tag">Глобальный IBAN</span><span class="tag">Без риба</span>
+        </div>
+      </div>
+      <div class="product-card reveal d2">
+        <div class="product-icon">💳</div>
+        <div class="product-name">Виртуальная и физическая карта</div>
+        <div class="product-desc">Visa/Mastercard с Apple Pay и Google Pay. Принимается в 150M+ точек по всему миру.</div>
+        <div class="product-tags"><span class="tag">Apple Pay</span><span class="tag">Google Pay</span></div>
+      </div>
+      <div class="product-card reveal d1">
+        <div class="product-icon">🌍</div>
+        <div class="product-name">Международные переводы</div>
+        <div class="product-desc">Мгновенные трансграничные транзакции в 125+ стран. Переводы по номеру телефона.</div>
+        <div class="product-tags"><span class="tag">125+ стран</span><span class="tag">Мгновенно</span></div>
+      </div>
+      <div class="product-card reveal d2">
+        <div class="product-icon">📈</div>
+        <div class="product-name">Халяльные инвестиции</div>
+        <div class="product-desc">ETF-портфели в золоте, акциях и крипто. Ежедневное начисление прибыли, полная ликвидность.</div>
+        <div class="product-tags"><span class="tag">Золото</span><span class="tag">Акции</span><span class="tag">Крипто</span></div>
+      </div>
+      <div class="product-card reveal d3">
+        <div class="product-icon">🤖</div>
+        <div class="product-name">AI-ассистент</div>
+        <div class="product-desc">Управляйте финансами голосом или в чате. Скажите «отправь» или «инвестируй» — ассистент сделает всё за вас.</div>
+        <div class="product-tags"><span class="tag">Голос + чат</span><span class="tag">AI-first</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section id="trust" class="trust-section">
+  <div class="container">
+    <div class="section-label reveal">Доверие</div>
+    <h2 class="reveal">Построено на реальной основе</h2>
+    <p class="section-sub reveal">TrustMe работает с 2019 года. Мы уже помогаем 1.5 миллиона пользователей и 3800 бизнесам.</p>
+    <div class="trust-grid">
+      <div class="trust-card reveal d1"><span class="trust-num">1.5M</span><div class="trust-lbl">пользователей платформы</div></div>
+      <div class="trust-card reveal d2"><span class="trust-num">3.8K</span><div class="trust-lbl">B2B клиентов</div></div>
+      <div class="trust-card reveal d3"><span class="trust-num">$2.2M</span><div class="trust-lbl">выручка</div></div>
+      <div class="trust-card reveal d4"><span class="trust-num">$1.6M</span><div class="trust-lbl">инвестиции привлечены</div></div>
+    </div>
+    <div class="partners-strip reveal">
+      <span class="partners-strip-lbl">Партнёры</span>
+      <span class="p-badge">Draper Associates</span>
+      <span class="p-badge">EBRD</span>
+      <span class="p-badge">Google for Startups</span>
+      <span class="p-badge">AIFC</span>
+      <span class="p-badge">Astana Hub</span>
+      <span class="p-badge">StartX</span>
+    </div>
+  </div>
+</section>
+
+<!-- SURVEY -->
+<section id="survey" class="form-section">
+  <div class="container">
+    <div class="form-layout">
+      <div class="form-pitch reveal">
+        <div class="section-label">Анкета</div>
+        <h2>Помогите нам создать банк для вас</h2>
+        <p>Ваши ответы напрямую влияют на то, какие продукты мы запустим первыми. 5 минут — и вы получаете ранний доступ.</p>
+        <ul class="benefits">
+          <li><div class="check-icon">✓</div>Приоритетный доступ при запуске</li>
+          <li><div class="check-icon">✓</div>Лучшие условия для первых пользователей</li>
+          <li><div class="check-icon">✓</div>Ваш голос влияет на продукт</li>
+          <li><div class="check-icon">✓</div>Пусть Аллах воздаст вам благом</li>
+        </ul>
+      </div>
+
+      <div class="survey-box reveal">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;">
+          <div class="form-prog" id="progress"></div>
+          <div class="step-counter" id="step-count">Шаг 1 из 7</div>
+        </div>
+
+        <!-- STEP 1 -->
+        <div class="form-step active" data-step="1">
+          <div class="step-lbl">О вас</div>
+          <div class="form-q">Ваш возраст</div>
+          <div class="options" data-type="radio" data-name="age">
+            <label class="option"><input type="radio" name="age" value="18-25"><div class="opt-dot"></div>18–25 лет</label>
+            <label class="option"><input type="radio" name="age" value="26-35"><div class="opt-dot"></div>26–35 лет</label>
+            <label class="option"><input type="radio" name="age" value="36-45"><div class="opt-dot"></div>36–45 лет</label>
+            <label class="option"><input type="radio" name="age" value="46+"><div class="opt-dot"></div>46+ лет</label>
+          </div>
+          <div class="form-nav">
+            <div></div>
+            <button class="btn-next" onclick="nextStep()">Далее →</button>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="form-step" data-step="2">
+          <div class="step-lbl">О вас</div>
+          <div class="form-q">Ваш основной вид деятельности</div>
+          <div class="options" data-type="radio" data-name="occupation">
+            <label class="option"><input type="radio" name="occupation" value="employee"><div class="opt-dot"></div>Наёмный сотрудник</label>
+            <label class="option"><input type="radio" name="occupation" value="entrepreneur"><div class="opt-dot"></div>Предприниматель / фрилансер</label>
+            <label class="option"><input type="radio" name="occupation" value="student"><div class="opt-dot"></div>Студент</label>
+            <label class="option"><input type="radio" name="occupation" value="other"><div class="opt-dot"></div>Другое</label>
+          </div>
+          <div class="form-nav">
+            <button class="btn-back" onclick="prevStep()">← Назад</button>
+            <button class="btn-next" onclick="nextStep()">Далее →</button>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="form-step" data-step="3">
+          <div class="step-lbl">Ваши банки</div>
+          <div class="form-q">Какими банками вы пользуетесь сейчас?</div>
+          <div class="options" data-type="checkbox" data-name="current_bank">
+            <label class="option"><input type="checkbox" name="current_bank" value="kaspi"><div class="opt-dot opt-sq"></div>Kaspi Bank</label>
+            <label class="option"><input type="checkbox" name="current_bank" value="halyk"><div class="opt-dot opt-sq"></div>Halyk Bank</label>
+            <label class="option"><input type="checkbox" name="current_bank" value="revolut"><div class="opt-dot opt-sq"></div>Revolut</label>
+            <label class="option"><input type="checkbox" name="current_bank" value="bereke"><div class="opt-dot opt-sq"></div>Bereke Bank</label>
+            <label class="option"><input type="checkbox" name="current_bank" value="freedom"><div class="opt-dot opt-sq"></div>Freedom Bank</label>
+            <label class="option"><input type="checkbox" name="current_bank" value="other"><div class="opt-dot opt-sq"></div>Другой</label>
+          </div>
+          <div class="form-nav">
+            <button class="btn-back" onclick="prevStep()">← Назад</button>
+            <button class="btn-next" onclick="nextStep()">Далее →</button>
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="form-step" data-step="4">
+          <div class="step-lbl">Продукты</div>
+          <div class="form-q">Какие продукты вам нужны больше всего?</div>
+          <div class="options" data-type="checkbox" data-name="products">
+            <label class="option"><input type="checkbox" name="products" value="account"><div class="opt-dot opt-sq"></div>Мультивалютный счёт без процентов</label>
+            <label class="option"><input type="checkbox" name="products" value="card"><div class="opt-dot opt-sq"></div>Карта (Apple Pay / Google Pay)</label>
+            <label class="option"><input type="checkbox" name="products" value="transfers"><div class="opt-dot opt-sq"></div>Международные переводы</label>
+            <label class="option"><input type="checkbox" name="products" value="invest"><div class="opt-dot opt-sq"></div>Халяльные инвестиции (золото, акции, ETF)</label>
+            <label class="option"><input type="checkbox" name="products" value="credit"><div class="opt-dot opt-sq"></div>Беспроцентный кредит / рассрочка</label>
+            <label class="option"><input type="checkbox" name="products" value="business"><div class="opt-dot opt-sq"></div>Бизнес-банкинг</label>
+          </div>
+          <div class="form-nav">
+            <button class="btn-back" onclick="prevStep()">← Назад</button>
+            <button class="btn-next" onclick="nextStep()">Далее →</button>
+          </div>
+        </div>
+
+        <!-- STEP 5 -->
+        <div class="form-step" data-step="5">
+          <div class="step-lbl">Переводы</div>
+          <div class="form-q">Как часто вы делаете международные переводы?</div>
+          <div class="options" data-type="radio" data-name="transfers_freq">
+            <label class="option"><input type="radio" name="transfers_freq" value="weekly"><div class="opt-dot"></div>Каждую неделю</label>
+            <label class="option"><input type="radio" name="transfers_freq" value="monthly"><div class="opt-dot"></div>Раз в месяц</label>
+            <label class="option"><input type="radio" name="transfers_freq" value="rarely"><div class="opt-dot"></div>Редко (несколько раз в год)</label>
+            <label class="option"><input type="radio" name="transfers_freq" value="never"><div class="opt-dot"></div>Не делаю международных переводов</label>
+          </div>
+          <div class="form-nav">
+            <button class="btn-back" onclick="prevStep()">← Назад</button>
+            <button class="btn-next" onclick="nextStep()">Далее →</button>
+          </div>
+        </div>
+
+        <!-- STEP 6 -->
+        <div class="form-step" data-step="6">
+          <div class="step-lbl">Готовность</div>
+          <div class="form-q">Готовы ли вы перейти в халяль-банк, если он будет удобнее Kaspi?</div>
+          <div class="options" data-type="radio" data-name="readiness">
+            <label class="option"><input type="radio" name="readiness" value="yes"><div class="opt-dot"></div>Да, перейду сразу при запуске</label>
+            <label class="option"><input type="radio" name="readiness" value="partial"><div class="opt-dot"></div>Да, буду использовать оба банка</label>
+            <label class="option"><input type="radio" name="readiness" value="maybe"><div class="opt-dot"></div>Зависит от условий</label>
+            <label class="option"><input type="radio" name="readiness" value="no"><div class="opt-dot"></div>Пока нет</label>
+          </div>
+          <div class="form-nav">
+            <button class="btn-back" onclick="prevStep()">← Назад</button>
+            <button class="btn-next" onclick="nextStep()">Далее →</button>
+          </div>
+        </div>
+
+        <!-- STEP 7 -->
+        <div class="form-step" data-step="7">
+          <div class="step-lbl">Контакт</div>
+          <div class="form-q">Оставьте контакт для раннего доступа</div>
+          <input class="form-inp" type="text" id="contact-input" placeholder="Email или номер WhatsApp">
+          <textarea class="form-inp" id="comment-input" placeholder="Что для вас важнее всего в банке? (необязательно)"></textarea>
+          <div class="form-nav">
+            <button class="btn-back" onclick="prevStep()">← Назад</button>
+            <button class="btn-next" onclick="submitForm()">Отправить →</button>
+          </div>
+        </div>
+
+        <!-- THANKS -->
+        <div class="thanks-screen" id="thanks">
+          <div class="thanks-icon">☽</div>
+          <div class="arabic">جزاك الله خيراً</div>
+          <h3>Джазакаллаху хайран!</h3>
+          <p>Ваши ответы получены. Мы свяжемся с вами при открытии раннего доступа. Пусть Аллах воздаст вам благом за уделённое время.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">TrustMe</div>
+  <div class="footer-links">
+    <a href="#">О проекте</a>
+    <a href="#products">Продукты</a>
+    <a href="#survey">Анкета</a>
+    <a href="mailto:ceo@trustme24.com">ceo@trustme24.com</a>
+  </div>
+  <div class="footer-right">© 2026 TrustMe AI NeoBank · Конфиденциально</div>
+</footer>
+
+<div class="float-bar" id="floatBar">
+  <span>Получить ранний доступ</span>
+  <a href="#survey" class="float-btn">Заполнить анкету →</a>
+</div>
+
+<script>
+const answers = {};
+let cur = 1;
+const total = 7;
+
+function initProg() {
+  const p = document.getElementById('progress');
+  p.innerHTML = '';
+  for (let i = 1; i <= total; i++) {
+    const d = document.createElement('div');
+    d.className = 'prog-dot' + (i === cur ? ' active' : i < cur ? ' done' : '');
+    p.appendChild(d);
+  }
+  document.getElementById('step-count').textContent = `Шаг ${cur} из ${total}`;
+}
+initProg();
+
+document.querySelectorAll('.option').forEach(opt => {
+  opt.addEventListener('click', function() {
+    const inp = this.querySelector('input');
+    const cont = this.closest('.options');
+    if (cont.dataset.type === 'radio') {
+      cont.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+      this.classList.add('selected');
+      inp.checked = true;
+    } else {
+      this.classList.toggle('selected');
+      inp.checked = !inp.checked;
+    }
+  });
+});
+
+function nextStep() {
+  const step = document.querySelector('.form-step.active');
+  const optEl = step.querySelector('.options');
+  if (optEl) {
+    const vals = Array.from(step.querySelectorAll('input:checked')).map(i => i.value);
+    answers[optEl.dataset.name] = vals.length === 1 ? vals[0] : vals;
+  }
+  if (cur < total) {
+    document.querySelector(`.form-step[data-step="${cur}"]`).classList.remove('active');
+    cur++;
+    document.querySelector(`.form-step[data-step="${cur}"]`).classList.add('active');
+    initProg();
+  }
+}
+
+function prevStep() {
+  if (cur > 1) {
+    document.querySelector(`.form-step[data-step="${cur}"]`).classList.remove('active');
+    cur--;
+    document.querySelector(`.form-step[data-step="${cur}"]`).classList.add('active');
+    initProg();
+  }
+}
+
+function submitForm() {
+  answers.contact = document.getElementById('contact-input').value;
+  answers.comment = document.getElementById('comment-input').value;
+  document.querySelectorAll('.form-step').forEach(s => s.style.display = 'none');
+  document.getElementById('progress').style.display = 'none';
+  document.getElementById('step-count').style.display = 'none';
+  document.getElementById('thanks').style.display = 'block';
+  fetch('https://hooks.zapier.com/hooks/catch/YOUR_WEBHOOK_ID/', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({...answers, timestamp: new Date().toISOString()})
+  }).catch(() => {});
+}
+
+const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), {threshold: 0.1});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+window.addEventListener('scroll', () => {
+  document.getElementById('floatBar').classList.toggle('visible', window.scrollY > 500);
+});
+</script>
+</body>
+</html>
